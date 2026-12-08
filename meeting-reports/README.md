@@ -16,6 +16,7 @@ Generated HTML, PDF, and slide exports belong in the ignored
 - [2026-09-29 (intake-labelled date) — Source JSON, Language, and Scopus Actions](2026-09-29-source-json-language-scopus.md)
 - [2026-10-16 — Variable Selection and Target Conferences](2026-10-16-variable-selection-and-conferences.md)
 - [2026-10-22 (audio intake; creation metadata October 20) — Predictor Decisions and Feature Encoding](2026-10-22-predictor-decisions-and-encoding.md)
+- [2026-12-08 — Feature Engineering, Topic Representation, and Weekly Cadence](2026-12-08-feature-engineering-topics-and-cadence.md)
 
 ## Boundaries
 

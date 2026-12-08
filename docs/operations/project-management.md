@@ -27,6 +27,44 @@ identifiers; it is mapping and planning provenance, not a competing status track
   descriptions. Only Yann currently has a matching human Plane member; do not
   invent an account, invite a collaborator, or silently transfer their work.
 
+## December 8 audio intake — feature engineering, topics proposal and weekly cadence
+
+The [December 8 discussion record](../../meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md)
+processes the 50-minute local audio file `Zitan Street 16.m4a` archived unchanged
+in `inbox/` (25,250,467 bytes; SHA-256
+`c915fe67e99f12b07869335ac279eb8fd9c61990c5ed1ed8dc0c841882d50b28`; embedded
+creation timestamp `2026-12-08T12:59:59Z`). Raw audio, full local transcript
+(400 segments, 6,431 words) and four greedy re-decode checks remain local and
+ignored; personal non-project chatter is omitted from Git and Plane.
+
+The call recapped the upstream `#5` roadmap (~200k OpenAlex journals and 0/1
+Scopus outcome ready; Boruta-SHAP explainability next), walked through basic
+feature-engineering mechanics (one-hot encoding for categoricals such as country,
+z-score rescaling for continuous variables, and Google ML Crash Course tutorial
+materials sent in the external call chat), and identified **`topics`** numeric
+representation with back-interpretability as the central technical challenge.
+The agreed immediate next step is for the researcher to study the tutorial
+materials and bring at least one concrete `topics` representation proposal to
+next week's meeting so both can finalize the encoding strategy before running
+`INVIS-10`. The supervisor also emphasized line-by-line code logic verification
+and framed the study explicitly as honest exploratory research. A separate
+optional follow-up idea on OpenAlex missing/unmatched references is recorded as
+future context only, not a Plane task.
+
+Both agreed to make the call a weekly recurring Zoom meeting at the same time
+slot, skipping the last week of December for winter break; the recurring calendar
+invitation and external Zoom chat / Mattermost links were not independently read
+in this session. Because this meeting did not walk through or accept the October
+29 `INVIS-14` field-preparation report or `INVIS-13` conference comparison, those
+prior review deliverables remain unchanged and unaccepted by this intake alone.
+`INVIS-10` remains Backlog; no feature table, topic encoding, model run, or
+collaborator message was executed.
+
+Live Plane MCP tools were not exposed in this session, so remote Plane updates
+were not performed and are queued in the ignored local receipt
+`docs/operations/artifacts/project-management/audio-intake-2026-12-08/pending-sync.json`
+rather than claimed as synced.
+
 ## October 27 — completed-scope reconciliation and authorized preparation
 
 The user requested reconciliation of completed work against meeting conclusions,

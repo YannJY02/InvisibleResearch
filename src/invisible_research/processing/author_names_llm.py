@@ -241,8 +241,8 @@ def call_llm(text: str) -> dict:
     )
 
     tool_calls = response.choices[0].message.tool_calls or []
-    if not tool_calls:
-        return {"authors_original": [], "affiliations": []}
+    if len(tool_calls) != 1 or tool_calls[0].function.name != schema["name"]:
+        return {}
 
     args_json = tool_calls[0].function.arguments
     data = json.loads(args_json)
@@ -269,6 +269,7 @@ def main() -> None:
     authors_clean: List[str] = [""] * n
     affil_out: List[List[str]] = [None] * n
 
+    failed_rows: List[int] = []
     complex_batch: List[Tuple[str, int]] = []
 
     def process_batch(batch: List[Tuple[str, int]]) -> None:
@@ -276,14 +277,16 @@ def main() -> None:
         for clean_txt, idx in batch:
             try:
                 res = call_llm(clean_txt)
-                # Extract authors and format as clean string
-                authors = res.get("authors_original", [])
+                authors = res["authors_original"]
+                affiliations = res.get("affiliations", [])
+                for values in (authors, affiliations):
+                    if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+                        raise ValueError("Expected a list of strings from parse_authors")
                 authors_clean[idx] = "; ".join(author.strip() for author in authors if author.strip())
-                affil_out[idx] = res.get("affiliations", [])
+                affil_out[idx] = affiliations
             except Exception as e:
-                print(f"Warning: Failed to process row {idx}: {e}")
-                authors_clean[idx] = ""
-                affil_out[idx] = []
+                failed_rows.append(idx)
+                print(f"Warning: Failed to process row {idx}: {type(e).__name__}")
 
     # Process all rows
     for idx, raw in enumerate(df["creator"].astype(str).fillna("")):
@@ -309,6 +312,9 @@ def main() -> None:
     # Process any remaining complex rows
     if complex_batch:
         process_batch(complex_batch)
+
+    if failed_rows:
+        raise RuntimeError(f"Unverified author rows: {failed_rows}. Clean Parquet not written.")
 
     # Safety: ensure no None values remain
     affil_out = [a if a is not None else [] for a in affil_out]

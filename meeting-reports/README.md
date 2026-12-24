@@ -17,7 +17,18 @@ Generated HTML, PDF, and slide exports belong in the ignored
 - [2026-10-16 — Variable Selection and Target Conferences](2026-10-16-variable-selection-and-conferences.md)
 - [2026-10-22 (audio intake; creation metadata October 20) — Predictor Decisions and Feature Encoding](2026-10-22-predictor-decisions-and-encoding.md)
 - [2026-12-08 — Feature Engineering, Topic Representation, and Weekly Cadence](2026-12-08-feature-engineering-topics-and-cadence.md)
-- [2026-12-23 — Feature Engineering and Review Before the First Boruta-SHAP Run](2026-12-23-feature-engineering-first-run.md)
+- [2026-12-23 — Feature Engineering and Review Before the First Boruta-SHAP Run](2026-12-23-feature-engineering-first-run.md) · Includes December 21–23 Signal context.
+
+## Supervisor conversations
+
+When preparing or revising a meeting record, check the
+[read-only Signal source](../docs/operations/project-management.md#signal-meeting-context)
+for relevant exchanges before, during and after the meeting. Add them to the
+same report with a separate source label. For each topic, record the date,
+speaker, proposal or decision, its effect on the next step, owner and any
+agreed timing. Identify unresolved questions and later changes explicitly.
+If a discussion spans meetings, link the earlier decision and summarize only
+what changed. Keep unrelated conversation out of the report.
 
 ## Boundaries
 

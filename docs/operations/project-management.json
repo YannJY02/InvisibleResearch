@@ -20,7 +20,8 @@
     "current_phase_start": "2026-09-05",
     "current_phase_source": "https://github.com/invisibleinfo/invisible-research/issues/5#issuecomment-5553748839",
     "history_scope": "Selected July foundations and August delivery feedback, not the entire prior backlog",
-    "mattermost_mode": "Action or background source; bounded read-only intake from available access or user-provided evidence; no automatic polling configured"
+    "mattermost_mode": "Action or background source; bounded read-only intake from available access or user-provided evidence; no automatic polling configured",
+    "signal_mode": "Read-only supervisor meeting context on demand. Summarize project content in the relevant meeting record. No automatic polling, replies or duplicate tasks."
   },
   "meeting": {
     "date": "2026-09-15",
@@ -429,6 +430,15 @@
       "key": "transcript-f56cdf6e780b-feature-engineering-first-run",
       "intake_date": "2026-12-24",
       "meeting_date": "2026-12-23",
+      "supplementary_context": [
+        {
+          "source": "Signal Desktop",
+          "observed_at": "2026-12-24T22:53:15+08:00",
+          "message_dates": ["2026-12-21", "2026-12-22", "2026-12-23"],
+          "loaded_text_rows": 26,
+          "scope": "Scheduling, workbook link, two method references, interruption and the existing #5 review request. No new assignment or evidence of approval. Desktop text only."
+        }
+      ],
       "source": "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-23-feature-engineering-first-run.md",
       "source_sha256": "f56cdf6e780b6e693959590d4526af5820f9ce9035851dd95e61787ff6c77627",
       "upstream_comment": "https://github.com/invisibleinfo/invisible-research/issues/5#issuecomment-7993468840",

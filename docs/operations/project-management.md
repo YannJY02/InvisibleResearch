@@ -12,7 +12,8 @@ identifiers; it is mapping and planning provenance, not a competing status track
   `0624dddb-fd32-4c90-870b-921183e73676`; timezone **Asia/Shanghai**.
 - Sources: real [meeting actions](../../meeting-reports/README.md), selected
   repository issues/comments, project-related Mattermost exchanges with the
-  supervisor, and explicit user instructions. Each Plane task
+  supervisor, and explicit user instructions. [Signal exchanges](#signal-meeting-context)
+  with the supervisor supplement the corresponding meeting records. Each Plane task
   links its source and acceptance criteria. New observations alone do not
   authorize invented tasks or automatic research execution.
 - Monitor [invisibleinfo/invisible-research issues](https://github.com/invisibleinfo/invisible-research/issues)
@@ -232,6 +233,30 @@ The July script handoff/server run and supervisor seed-paper receipt have no
 completion evidence. Preserve those gaps in the history page; do not restart
 the old API run simply because the handoff is unconfirmed. Seed-based writing
 remains the parallel carryover task INVIS-11.
+
+## Signal meeting context
+
+Since December 24, 2026, include relevant exchanges from the bound supervisor
+chat when preparing [meeting records](../../meeting-reports/README.md#supervisor-conversations).
+On the configured Mac, use `signal-supervisor status` to check coverage, then
+`signal-supervisor recent N` for the needed text (1–50 rows). The project MCP
+offers `supervisor_status` and `supervisor_recent`. Inspect only this chat on
+demand. Never send or reply. Do not log or commit message text, contact or
+conversation identifiers, access links, or unrelated personal details.
+
+Record the observation date and timezone, covered dates, speakers and any
+gaps. Resolve relative days at read time. Leave missing times unknown.
+If the selected chat is unavailable, the newest rows are missing, or the
+window cuts off relevant history, say what could be checked. Do not infer
+silence or completion from missing evidence. The collector tracks the resulting
+report, not Signal itself.
+
+Match the meeting, topic, owner and requested outcome before adding an action.
+Use a linked issue or comment to identify repeated requests. Distinguish a
+shared resource from an adopted method and a shared link from completed review.
+On December 23 the supervisor linked the same #5 comment recorded in the
+[meeting report](../../meeting-reports/2026-12-23-feature-engineering-first-run.md).
+The checklist stays with INVIS-14 and the conditional trial with INVIS-10.
 
 ## Mattermost source intake
 

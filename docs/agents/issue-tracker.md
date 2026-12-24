@@ -26,6 +26,12 @@ This supersedes the former GitHub issue-management default for future work here.
   are the current progress record. Local registry dates are initial planning
   provenance, not an instruction to overwrite newer Plane edits.
 
+## Signal supplements meeting records
+
+Use the [Signal meeting context rules](../operations/project-management.md#signal-meeting-context).
+Merge repeated requests into the existing meeting action. Keep shared examples,
+tentative plans and coordination separate from commitments. Never send messages.
+
 ## Mattermost is an action and background source
 
 Use the [Mattermost intake rules](../operations/project-management.md#mattermost-source-intake)

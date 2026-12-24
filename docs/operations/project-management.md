@@ -27,6 +27,33 @@ identifiers; it is mapping and planning provenance, not a competing status track
   descriptions. Only Yann currently has a matching human Plane member; do not
   invent an account, invite a collaborator, or silently transfer their work.
 
+## December 23 — review before the first Boruta-SHAP run
+
+The [meeting record](../../meeting-reports/2026-12-23-feature-engineering-first-run.md) and
+[Saurabh’s December 23 request on #5](https://github.com/invisibleinfo/invisible-research/issues/5#issuecomment-7993468840)
+describe one action. Jinyi will post brief steps in his own words on #5 and
+notify Saurabh. Saurabh will review them alongside the second Excel sheet,
+`Feature Spec (40 Vars)`. The third sheet needs no review at this stage.
+Only after agreement will Jinyi try one version of the data.
+
+- **INVIS-14** covers preparation, including simple imputation, the distinction
+  between absent and zero values, and explaining the checks in E18. Revisit
+  the blanket pre-1900 exclusion. Preserve the October report's review history.
+- **INVIS-10** covers the subsequent trial. Start with field and subfield
+  representations. Defer individual topics, embeddings, clustering and
+  logistic regression. The primary outcome, unresolved labels, observation
+  time, data version and exact encoding choices still need confirmation.
+- **INVIS-1** records intake provenance. The January 5, 2027 meeting is on the
+  primary calendar for 21:00–22:00 Asia/Shanghai. Initial results depend on
+  prior review. No checklist deadline was set.
+
+The December 24 read-only collection found one new comment on #5 and mention
+and subscription events, with no new assignment. Plane required renewed
+authorization. The [registry](project-management.json) links the pending
+receipt. Reconcile December 8 as history before applying the revised December
+23 scope. No Plane updates, upstream posts, messages, workbook edits or model
+runs were made.
+
 ## December 8 audio intake — feature engineering, topics proposal and weekly cadence
 
 The [December 8 discussion record](../../meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md)

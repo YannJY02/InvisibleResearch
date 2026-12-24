@@ -67,7 +67,8 @@
         "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-09-15-openalex-table-delivery.md",
         "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-10-16-variable-selection-and-conferences.md",
         "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-10-22-predictor-decisions-and-encoding.md",
-        "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md"
+        "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md",
+        "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-23-feature-engineering-first-run.md"
       ]
     },
     {
@@ -220,7 +221,9 @@
         "https://mattermost.invisible.info/invisible-information-lab/pl/xxwgrfujif8q8mushepx5qnqow",
         "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-10-16-variable-selection-and-conferences.md",
         "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-10-22-predictor-decisions-and-encoding.md",
-        "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md"
+        "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md",
+        "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-23-feature-engineering-first-run.md",
+        "https://github.com/invisibleinfo/invisible-research/issues/5#issuecomment-7993468840"
       ],
       "depends_on": [
         "commercial-coverage"
@@ -277,7 +280,9 @@
       "sources": [
         "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-10-22-predictor-decisions-and-encoding.md",
         "https://github.com/YannJY02/InvisibleResearch/blob/main/research/openalex-journal-baseline/analysis/feature-preparation-report.qmd",
-        "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md"
+        "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md",
+        "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-23-feature-engineering-first-run.md",
+        "https://github.com/invisibleinfo/invisible-research/issues/5#issuecomment-7993468840"
       ],
       "parent": "feature-model",
       "depends_on": [],
@@ -288,16 +293,20 @@
     }
   ],
   "next_meeting": {
-    "source": "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md",
+    "source": "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-23-feature-engineering-first-run.md",
     "source_locators": [
-      "40:49-41:49",
-      "49:49-50:05"
+      "00:43:35-00:44:37",
+      "00:57:00-00:59:04",
+      "01:04:50-01:06:54",
+      "Google primary calendar read on 2026-12-24"
     ],
-    "date": null,
-    "cadence": "Proposed weekly recurring Zoom meeting at same time slot, skipping last week of December for winter break",
-    "calendar_verified": false,
-    "status": "Agreed in December 8 audio; recurring Zoom calendar invitation not independently read in this session",
-    "purpose": "Review researcher's topics representation proposal and finalize feature-encoding strategy before executing INVIS-10"
+    "date": "2027-01-05",
+    "local_time": "21:00-22:00",
+    "timezone": "Asia/Shanghai",
+    "duration": "60m",
+    "calendar_verified": true,
+    "status": "Confirmed and accepted recurring event. January 12 also observed. No separate submission deadline agreed.",
+    "purpose": "Discuss preliminary Boruta-SHAP results if the steps have been reviewed and the trial has run."
   },
   "meeting_intakes": [
     {
@@ -415,6 +424,22 @@
       "plane_sync_status": "pending_mcp_unavailable",
       "scope": "Local audio/transcript retained in ignored directories; privacy-safe summary of feature-engineering study, next-week topics representation proposal, exploratory framing and weekly Zoom cadence; no Plane write (MCP unavailable), no encoding or model execution.",
       "pending_sync_evidence": "docs/operations/artifacts/project-management/audio-intake-2026-12-08/pending-sync.json"
+    },
+    {
+      "key": "transcript-f56cdf6e780b-feature-engineering-first-run",
+      "intake_date": "2026-12-24",
+      "meeting_date": "2026-12-23",
+      "source": "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-23-feature-engineering-first-run.md",
+      "source_sha256": "f56cdf6e780b6e693959590d4526af5820f9ce9035851dd95e61787ff6c77627",
+      "upstream_comment": "https://github.com/invisibleinfo/invisible-research/issues/5#issuecomment-7993468840",
+      "tasks": [
+        "INVIS-1",
+        "INVIS-10",
+        "INVIS-14"
+      ],
+      "plane_sync_status": "pending_reauthentication",
+      "scope": "Researcher-authored outline for review with the feature sheet before a single trial. Prioritize field and subfield, defer detailed topics. No upstream write or model run.",
+      "pending_sync_evidence": "docs/operations/artifacts/project-management/transcript-intake-2026-12-23/pending-sync.json"
     }
   ],
   "dataset_comparison": {
@@ -501,14 +526,25 @@
       "duration": "60m",
       "status": "Prior confirmed calendar event; superseded by December 8 weekly Zoom proposal",
       "purpose": "Decide feature encoding before creating a numeric dataset and later SURFdrive delivery"
+    },
+    {
+      "source": "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md",
+      "source_locators": [
+        "40:49-41:49",
+        "49:49-50:05"
+      ],
+      "date": null,
+      "cadence": "Proposed weekly recurring Zoom meeting at same time slot, skipping last week of December for winter break",
+      "calendar_verified": false,
+      "status": "Agreed in December 8 audio; recurring Zoom calendar invitation not independently read in this session",
+      "purpose": "Review researcher's topics representation proposal and finalize feature-encoding strategy before executing INVIS-10"
     }
   ],
   "last_meeting": {
-    "date": "2026-12-08",
-    "source": "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-08-feature-engineering-topics-and-cadence.md",
-    "embedded_creation_time": "2026-12-08T12:59:59Z",
-    "timezone_status": "Embedded audio creation timestamp (20:59:59 Asia/Shanghai); calendar event not independently read",
-    "status": "Meeting occurred; full 50-minute local audio transcribed and verified with four greedy re-decode clips"
+    "date": "2026-12-23",
+    "source": "https://github.com/YannJY02/InvisibleResearch/blob/main/meeting-reports/2026-12-23-feature-engineering-first-run.md",
+    "timezone_status": "Date and title matched to the primary calendar in Asia/Shanghai. Transcript times are relative.",
+    "status": "Meeting held. Supplied transcript reviewed, including overlap and the gap before reconnection."
   },
   "latest_audio_intake": {
     "key": "audio-c915fe67e99f-feature-engineering-topics",

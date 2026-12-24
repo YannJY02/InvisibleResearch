@@ -17,6 +17,7 @@ Generated HTML, PDF, and slide exports belong in the ignored
 - [2026-10-16 — Variable Selection and Target Conferences](2026-10-16-variable-selection-and-conferences.md)
 - [2026-10-22 (audio intake; creation metadata October 20) — Predictor Decisions and Feature Encoding](2026-10-22-predictor-decisions-and-encoding.md)
 - [2026-12-08 — Feature Engineering, Topic Representation, and Weekly Cadence](2026-12-08-feature-engineering-topics-and-cadence.md)
+- [2026-12-23 — Feature Engineering and Review Before the First Boruta-SHAP Run](2026-12-23-feature-engineering-first-run.md)
 
 ## Boundaries
 

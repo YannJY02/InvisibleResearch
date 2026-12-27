@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -9,7 +10,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from invisible_research import document_governance
 from invisible_research.document_governance import RULES_PATH, check
 
 
@@ -171,6 +174,103 @@ class DocumentGovernanceTests(unittest.TestCase):
         write_rules(repository, path_rules=[{"pattern": r".*\.md", "description": "Unstaged permissive rule"}])
         assert check(repository) == []
         assert any("misplaced.md: document placement" in problem for problem in check(repository, staged=True))
+
+    def test_staged_reads_use_one_batch_and_skip_unneeded_objects(self) -> None:
+        repository = self.repository
+        (repository / "alias").symlink_to("README.md")
+        for n in range(25):
+            write(repository, f"docs/reference/page-{n}.md", f"[Home {n}](../../alias)\n")
+        run_git(repository, "add", ".")
+        # hash-object without -w gives an object ID with no corresponding blob.
+        missing = subprocess.check_output(
+            ["git", "hash-object", "--stdin"], cwd=repository, input=b"absent",
+        ).strip().decode()
+        run_git(repository, "update-index", "--add", "--cacheinfo", "100644", missing, "unused.bin")
+        with patch.object(subprocess, "Popen", wraps=subprocess.Popen) as popen:
+            self.assertEqual(check(repository, staged=True), [])
+        self.assertEqual([call.args[0][3:] for call in popen.call_args_list], [
+            ["ls-files", "--stage", "-z"], ["cat-file", "--batch"],
+        ])
+
+        run_git(repository, "update-index", "--cacheinfo", "100644", missing, "README.md")
+        problems = check(repository, staged=True)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("README.md: cannot check Markdown", problems[0])
+        self.assertIn(missing, problems[0])
+
+    def test_staged_documents_and_symlinks_use_the_same_index_snapshot(self) -> None:
+        repository = self.repository
+        write(repository, "README.md", "[Page](alias/page.md)\n")
+        write(repository, "docs/reference/page.md", "# Page\n")
+        alias = repository / "alias"
+        alias.symlink_to("docs/reference")
+        run_git(repository, "add", ".")
+        git = document_governance.git
+
+        def restage_after_listing(root: Path, *args: str) -> bytes:
+            result = git(root, *args)
+            if args[0] == "ls-files":
+                write(root, "README.md", "[Page](alias/page.md)\n[New](missing.md)\n")
+                alias.unlink()
+                alias.symlink_to("missing")
+                run_git(root, "add", ".")
+            return result
+
+        with patch.object(document_governance, "git", restage_after_listing):
+            self.assertEqual(check(repository, staged=True), [])
+        problems = check(repository, staged=True)
+        self.assertEqual(len(problems), 2, problems)
+        self.assertIn("broken local link: alias/page.md", problems[0])
+        self.assertIn("broken local link: missing.md", problems[1])
+
+    def test_staged_protected_blobs_keep_exact_bytes_and_unusual_names(self) -> None:
+        repository = self.repository
+        records = []
+        for name, data in [("-:space \t\n雪.bin", b"\0\xff\r\n" * 32768), ("empty.bin", b""), ("last.bin", b"end")]:
+            (repository / name).write_bytes(data)
+            records.append({"path": name, "sha256": hashlib.sha256(data).hexdigest(), "reason": "Frozen"})
+        write_rules(repository, protected_files=records)
+        run_git(repository, "add", ".")
+        self.assertEqual(check(repository, staged=True), [])
+
+    def test_unmerged_index_blocks_staged_checks(self) -> None:
+        repository = self.repository
+        run_git(repository, "add", ".")
+        oid = document_governance.git(repository, "rev-parse", ":README.md").strip()
+        subprocess.run(["git", "update-index", "--index-info"], cwd=repository, check=True,
+                       input=b"100644 " + oid + b" 2\tconflict.md\n")
+        with self.assertRaisesRegex(ValueError, "conflict.md: resolve the merge conflict"):
+            check(repository, staged=True)
+
+    def test_invalid_batch_responses_and_unsuccessful_exit_fail_the_cli(self) -> None:
+        repository = self.repository
+        write_rules(repository, document_extensions=[".pdf"])  # Only the rules need a response.
+        run_git(repository, "add", ".")
+        data = (repository / RULES_PATH).read_bytes()
+        oid = document_governance.git(repository, "rev-parse", ":" + RULES_PATH).strip()
+        frame = oid + b" blob %d\n" % len(data) + data + b"\n"
+        popen = subprocess.Popen
+
+        for response, status, error in [
+            (b"bad header\n", 0, "invalid git cat-file blob header"),
+            (frame[:-2], 0, "incomplete git cat-file blob"),
+            (frame, 7, "exited with status 7"),
+        ]:
+            with self.subTest(error=error):
+                children = []
+
+                def start(args, **kwargs):
+                    if args[-2:] != ["cat-file", "--batch"]:
+                        return popen(args, **kwargs)
+                    script = f"import sys; input(); sys.stdout.buffer.write({response!r}); sys.exit({status})"
+                    child = popen([sys.executable, "-c", script], **kwargs)
+                    children.append(child)
+                    return child
+
+                with patch.object(subprocess, "Popen", start), patch("sys.stderr", new_callable=io.StringIO) as stderr:
+                    self.assertEqual(document_governance.main(["check", "--root", str(repository), "--staged"]), 1)
+                self.assertIn(error, stderr.getvalue())
+                self.assertEqual([child.returncode for child in children], [status])
 
     def test_protected_bytes_are_verified_in_both_snapshots(self) -> None:
         repository = self.repository

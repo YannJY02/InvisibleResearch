@@ -45,19 +45,21 @@ class Snapshot:
         self.root = root
         self.staged = staged
         self.symlinks: set[str] = set()
+        self.oids: dict[str, bytes] = {}
+        self.batch: subprocess.Popen[bytes] | None = None
         if staged:
-            self.paths: set[str] = set()
             for entry in git(root, "ls-files", "--stage", "-z").split(b"\0"):
                 if not entry:
                     continue
                 metadata, raw_path = entry.split(b"\t", 1)
-                mode, _, stage = metadata.split()
+                mode, oid, stage = metadata.split()
                 path = os.fsdecode(raw_path)
                 if stage != b"0":
                     raise ValueError(f"{path}: resolve the merge conflict before checking the index")
-                self.paths.add(path)
+                self.oids[path] = oid
                 if mode == b"120000":
                     self.symlinks.add(path)
+            self.paths = self.oids.keys()
         else:
             self.paths = {
                 os.fsdecode(path)
@@ -70,13 +72,37 @@ class Snapshot:
         for path in self.paths:
             self.directories.update(str(parent) for parent in Path(path).parents)
 
+    def _read_blob(self, path: str) -> bytes:
+        # Only send object IDs from this snapshot. Paths can contain newlines,
+        # and the live index may have changed since ls-files ran.
+        oid = self.oids[path]
+        if self.batch is None:
+            return git(self.root, "cat-file", "blob", oid.decode("ascii"))
+        source, output = self.batch.stdin, self.batch.stdout
+        assert source is not None and output is not None
+        source.write(oid + b"\n")
+        source.flush()
+        header = output.readline()
+        if header == oid + b" missing\n":
+            raise ValueError(f"{path}: missing Git object {oid.decode('ascii')}")
+        # A malformed frame loses synchronization. Abort the whole check
+        # rather than interpreting bytes from this object as the next one.
+        match = re.fullmatch(rb"([0-9a-f]+) blob ([0-9]+)\n", header)
+        if not match or match[1] != oid:
+            raise subprocess.SubprocessError(f"{path}: invalid git cat-file blob header")
+        size = int(match[2])
+        data = output.read(size)
+        if len(data) != size or output.read(1) != b"\n":
+            raise subprocess.SubprocessError(f"{path}: incomplete git cat-file blob")
+        return data
+
     def read(self, path: str) -> bytes:
         if self.staged:
             if path not in self.paths:
                 raise ValueError(f"{path}: missing from the index")
             if path in self.symlinks:
                 raise ValueError(f"{path}: governed documents must be regular files, not symbolic links")
-            return git(self.root, "show", f":{path}")
+            return self._read_blob(path)
         candidate = self.root / path
         if candidate.is_symlink():
             raise ValueError(f"{path}: governed documents must be regular files, not symbolic links")
@@ -95,7 +121,7 @@ class Snapshot:
                          if "/".join(components[:n]) in self.symlinks), None)
             if link is None:
                 return path in self.paths or path in self.directories
-            destination = os.fsdecode(git(self.root, "show", f":{link}"))
+            destination = os.fsdecode(self._read_blob(link))
             if destination.startswith("/"):
                 return False
             suffix = path[len(link):].lstrip("/")
@@ -274,8 +300,19 @@ def misplaced_outputs(snapshot: Snapshot) -> list[str]:
 
 
 def check(root: Path, staged: bool = False) -> list[str]:
-    root = root.resolve()
-    snapshot = Snapshot(root, staged)
+    snapshot = Snapshot(root.resolve(), staged)
+    if not staged:
+        return _check_snapshot(snapshot)
+    with subprocess.Popen(["git", "-C", str(snapshot.root), "cat-file", "--batch"],
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as batch:
+        snapshot.batch = batch
+        problems = _check_snapshot(snapshot)
+    if batch.returncode:
+        raise ValueError(f"git cat-file --batch exited with status {batch.returncode}")
+    return problems
+
+
+def _check_snapshot(snapshot: Snapshot) -> list[str]:
     rules = load_rules(snapshot)
     patterns = [re.compile(rule["pattern"]) for rule in rules["path_rules"]]
     extensions = set(rules["document_extensions"])
@@ -309,7 +346,7 @@ def check(root: Path, staged: bool = False) -> list[str]:
                 problems.append(f"{path}: protected file content changed ({record['reason']})")
         except (OSError, ValueError) as error:
             problems.append(f"{path}: cannot verify protected file: {error}")
-    if not staged:
+    if not snapshot.staged:
         for path in misplaced_outputs(snapshot):
             kind = "deployment metadata" if path.endswith("/rsconnect/") else "ignored generated render"
             problems.append(f"{path}: {kind} is misplaced; move it into the owner's artifacts/<pipeline>/ directory")
@@ -326,7 +363,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         root = args.root or Path(os.fsdecode(git(Path.cwd(), "rev-parse", "--show-toplevel")).strip())
         problems = check(root, staged=args.staged)
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"Document governance could not run: {error}", file=sys.stderr)
         return 1
     if problems:
